@@ -1,0 +1,13 @@
+Photographs used for illustrative demonstration imagery
+All three are dedicated to the public domain (CC0 1.0). They are cropped and resized; nothing else is altered
+except the clearly-labelled copy-move demonstration composite, which is generated in the browser at runtime.
+
+portrait-woman.jpg  <- "Outdoor portrait (Unsplash).jpg", Anthony Ginsbrook (aginsbrook)
+  https://commons.wikimedia.org/wiki/File:Outdoor_portrait_(Unsplash).jpg
+closeup-skin.jpg    <- "Face portrait (Unsplash).jpg", William Stitt (willpower)
+  https://commons.wikimedia.org/wiki/File:Face_portrait_(Unsplash).jpg
+street-scene.jpg    <- "Street view in the quite Utrechtsestraat ...", Fons Heijnsbroek, 2021
+  https://commons.wikimedia.org/wiki/File:Street_view_in_the_quite_Utrechtsestraat_with_people_walking_%26_talking;_free_photo_Amsterdam,_Fons_Heijnsbroek_12-10-2021.jpg
+
+These images are used only to illustrate what a forensic workflow examines. They are not the subject of any
+real analysis, and no claim is made about their authenticity beyond the source attributions above.
