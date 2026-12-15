@@ -1,37 +1,19 @@
-import { Reveal, SplitHeading } from '../components/common/ui'
-import { FinalCTA, UseCases } from '../components/landing/Showcase'
-
-const PRINCIPLES = [
-  ['Explain, don’t just label', 'A bare “fake” stamp asks to be trusted. We show the regions, the cue and the reasoning so a person can judge.'],
-  ['Confidence is not probability', 'A module’s confidence describes how sure it is of its own finding. It is never the chance that the media is fake.'],
-  ['Honest about limits', 'Every technique fails somewhere. Limits are listed next to findings and repeated in the report.'],
-  ['Demo is labelled as demo', 'Until real models are connected, results are simulated and marked as such on every screen and export.'],
-]
+import { SplitHeading } from '../components/common/ui'
+import AboutSection from '../components/public/AboutSection'
+import ProjectFacts from '../components/public/ProjectFacts'
+import ClosingCTA from '../components/public/ClosingCTA'
 
 export default function About() {
   return (
     <>
-      <section className="mx-auto max-w-[1320px] px-5 pt-36 md:px-10 md:pt-44">
-        <div className="eyebrow mb-6">About</div>
-        <SplitHeading text={'Beyond the image. Behind the truth.'} className="h-display text-[clamp(2rem,4.4vw,3.4rem)]" />
-        <div className="mt-14 grid gap-10 md:grid-cols-2">
-          <Reveal className="text-[17px] leading-[1.75] text-mute">RealityCheck AI is a college mini-project exploring explainable digital media forensics. Users upload an image or video and the system examines it for AI-generated content, manipulation, face replacement, suspicious editing and visual inconsistencies.</Reveal>
-          <Reveal delay={0.1} className="text-[17px] leading-[1.75] text-mute">The goal is not another real-or-fake classifier. It is a workspace where each finding arrives with evidence, an explanation and a clear statement of what the method cannot tell you.</Reveal>
-        </div>
+      <section className="mx-auto max-w-[1200px] px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+        <div className="mb-6 font-mono text-[11px] tracking-[0.22em] text-accent/90">ABOUT</div>
+        <SplitHeading text={'Beyond the image. Behind the truth.'} className="font-display text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.04] tracking-tight silver-text" />
+        <p className="mt-10 max-w-xl text-[17px] leading-[1.7] text-mute">RealityCheck AI is a college mini-project in explainable digital media forensics: a workspace where every finding comes with its evidence and its limits.</p>
       </section>
-      <section className="mx-auto max-w-[1320px] px-5 py-28 md:px-10">
-        <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2">
-          {PRINCIPLES.map(([t, d], i) => (
-            <Reveal key={t} delay={i * 0.06} className="bg-card p-9">
-              <div className="mb-10 font-mono text-[11px] text-accent">0{i + 1}</div>
-              <h3 className="font-display text-2xl tracking-tight">{t}</h3>
-              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-mute">{d}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-      <UseCases />
-      <FinalCTA />
+      <AboutSection heading={false} />
+      <ProjectFacts />
+      <ClosingCTA />
     </>
   )
 }

@@ -1,18 +1,25 @@
 import Hero from '../components/landing/Hero'
-import { Problem } from '../components/landing/Intro'
-import Features from '../components/landing/Features'
-import { FinalCTA, ForensicDemo, UseCases, Workflow } from '../components/landing/Showcase'
+import Statement from '../components/public/Statement'
+import Capabilities from '../components/public/Capabilities'
+import Visualization from '../components/public/Visualization'
+import Workflow from '../components/public/Workflow'
+import TechConcepts from '../components/public/TechConcepts'
+import AboutSection from '../components/public/AboutSection'
+import ProjectFacts from '../components/public/ProjectFacts'
+import ClosingCTA from '../components/public/ClosingCTA'
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Problem />
-      <Features />
+      <Statement />
+      <Capabilities />
+      <Visualization />
       <Workflow />
-      <ForensicDemo />
-      <UseCases />
-      <FinalCTA />
+      <TechConcepts />
+      <AboutSection />
+      <ProjectFacts />
+      <ClosingCTA />
     </>
   )
 }

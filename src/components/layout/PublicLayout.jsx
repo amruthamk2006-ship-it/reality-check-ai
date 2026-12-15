@@ -38,6 +38,12 @@ function Navbar() {
   const { pathname } = useLocation()
   useEffect(() => { setOpen(false) }, [pathname])
   useEffect(() => {
+    if (!open) return undefined
+    const f = (e) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', f)
+    return () => window.removeEventListener('keydown', f)
+  }, [open])
+  useEffect(() => {
     const f = () => setScrolled(window.scrollY > 24)
     f(); window.addEventListener('scroll', f, { passive: true })
     return () => window.removeEventListener('scroll', f)
@@ -50,13 +56,13 @@ function Navbar() {
             <Link to="/" aria-label="RealityCheck AI home" className="shrink-0"><Logo /></Link>
             <nav className="hidden items-center justify-center gap-1 lg:flex" aria-label="Primary">
               {LINKS.map(([to, label]) => (
-                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cn('relative rounded-full px-3.5 py-1.5 whitespace-nowrap text-[13px] font-medium transition-colors', isActive ? 'text-fg' : 'text-mute hover:bg-white/[0.04] hover:text-fg')}>
-                  {({ isActive }) => <>{isActive && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-white/[0.07]" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}<span className={cn('relative silver-text', !isActive && 'opacity-75')}>{label}</span></>}
+                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cn('group relative rounded-full px-3.5 py-1.5 whitespace-nowrap text-[13px] font-medium transition-colors', isActive ? 'text-fg' : 'text-mute hover:bg-white/[0.04] hover:text-fg')}>
+                  {({ isActive }) => <>{isActive && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-white/[0.07]" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}<span className={cn('relative silver-text transition-opacity duration-200', !isActive && 'opacity-70 group-hover:opacity-100')}>{label}</span></>}
                 </NavLink>
               ))}
             </nav>
             <div className="hidden items-center justify-end gap-1 lg:flex">
-              <button onClick={() => setSignIn(true)} className="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-mute transition hover:text-fg"><span className="silver-text">Sign In</span></button>
+              <button onClick={() => setSignIn(true)} className="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-mute transition hover:text-fg"><span className="silver-text opacity-70 transition-opacity duration-200 hover:opacity-100">Sign In</span></button>
               <Button to="/app/upload" size="sm" className="!rounded-full">Analyze Media</Button>
             </div>
             <button className="justify-self-end rounded-full p-2.5 text-fg lg:hidden" onClick={() => setOpen((o) => !o)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
@@ -87,31 +93,31 @@ function Navbar() {
 
 function Footer() {
   const col = (title, items) => (
-    <div>
-      <div className="eyebrow mb-5">{title}</div>
+    <nav aria-label={title}>
+      <div className="mb-5 font-mono text-[11px] tracking-[0.2em] text-mute">{title.toUpperCase()}</div>
       <ul className="space-y-3 text-sm text-mute">{items.map(([to, l]) => <li key={l}><Link className="link-u transition-colors hover:text-fg" to={to}>{l}</Link></li>)}</ul>
-    </div>
+    </nav>
   )
   return (
-    <footer className="border-t border-line bg-gradient-to-b from-base/60 to-ink">
-      <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-16 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:px-10">
+    <footer className="border-t border-line bg-[#0D1117]">
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
         <div>
-          <Logo />
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-mute">An explainable digital media forensics project. RealityCheck AI shows the evidence behind a finding instead of a bare real-or-fake label.</p>
-          <p className="mt-6 font-display text-xs text-fg/80">Beyond the image. Behind the truth.</p>
+          <Link to="/" aria-label="RealityCheck AI home"><Logo /></Link>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-mute">Explainable digital media forensics. Findings that show their evidence and their limits.</p>
+          <p className="mt-6 font-display text-xs tracking-wide text-fg/80">Beyond the image. Behind the truth.</p>
         </div>
-        {col('Explore', [['/about', 'About'], ['/technology', 'Technology'], ['/how-it-works', 'How It Works']])}
-        {col('Workspace', [['/app', 'Dashboard'], ['/app/upload', 'Analyze Media'], ['/app/history', 'History']])}
+        {col('Explore', [['/', 'Home'], ['/technology', 'Technology'], ['/how-it-works', 'How It Works'], ['/about', 'About']])}
+        {col('Workspace', [['/app/upload', 'Analyze Media'], ['/app', 'Dashboard'], ['/app/history', 'History']])}
         <div>
-          <div className="eyebrow mb-5">Contact</div>
-          <a href="mailto:realitycheck.project@example.edu" className="text-sm text-mute transition hover:text-fg">realitycheck.project@example.edu</a>
-          <p className="mt-3 text-sm text-mute">College mini-project · Department of Computer Science</p>
+          <div className="mb-5 font-mono text-[11px] tracking-[0.2em] text-mute">PROJECT</div>
+          <p className="text-sm leading-relaxed text-mute">College mini-project, Department of Computer Science.</p>
+          <a href="mailto:realitycheck.project@example.edu" className="link-u mt-3 inline-block text-sm text-mute transition-colors hover:text-fg">realitycheck.project@example.edu</a>
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-[1320px] flex-col gap-2 px-5 py-6 text-xs text-mute md:flex-row md:justify-between md:px-10">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-6 text-xs leading-relaxed text-mute sm:px-8 md:flex-row md:justify-between">
           <span>© {new Date().getFullYear()} RealityCheck AI. Academic project.</span>
-          <span>Results shown in demo mode are simulated and not genuine detections. Demonstration photographs: CC0, see /images/CREDITS.txt.</span>
+          <span className="md:max-w-xl md:text-right">Results shown in demo mode are simulated and not genuine detections. Demonstration photographs: CC0, see /images/CREDITS.txt.</span>
         </div>
       </div>
     </footer>
